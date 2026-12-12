@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "chunkfinder",
+  "version": "${version}",
+  "name": "Chunk Finder",
+  "description": "Client-side visual utility scaffold for authorized worlds. Does not bypass or conceal activity from anti-cheat systems.",
+  "authors": ["Local Project"],
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.chunkfinder.ChunkFinderClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
