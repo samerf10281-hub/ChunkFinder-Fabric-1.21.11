@@ -1,21 +1,13 @@
 package com.example.chunkfinder;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import org.lwjgl.glfw.GLFW;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -37,7 +29,6 @@ public final class ChunkFinderClient implements ClientModInitializer {
             while (menuKey.consumeClick()) client.setScreen(new FinderScreen());
             if (++ticks % 10 == 0) scan();
         });
-        WorldRenderEvents.AFTER_ENTITIES.register(ctx -> render());
     }
 
     private static void scan() {
@@ -83,20 +74,6 @@ public final class ChunkFinderClient implements ClientModInitializer {
             || b==Blocks.LADDER || b==Blocks.SCAFFOLDING || b==Blocks.CAMPFIRE;
     }
 
-    private static void render() {
-        Minecraft mc = Minecraft.getInstance();
-        if (!espEnabled || mc.level==null || mc.player==null || MARKS.isEmpty()) return;
-        Vec3 cam = mc.gameRenderer.getMainCamera().position();
-        PoseStack pose = new PoseStack();
-        pose.translate(-cam.x, -cam.y, -cam.z);
-        VertexConsumer lines = mc.renderBuffers().bufferSource().getBuffer(RenderType.lines());
-        double maxD = (double)scanRadius*scanRadius;
-        for (Mark m : MARKS.values()) {
-            BlockPos p = m.pos();
-            if (mc.player.distanceToSqr(p.getX()+.5,p.getY()+.5,p.getZ()+.5)>maxD) continue;
-            int c=m.color();
-            LevelRenderer.renderLineBox(pose, lines, new AABB(p), ((c>>16)&255)/255f,
-                ((c>>8)&255)/255f, (c&255)/255f, ((c>>>24)&255)/255f);
-        }
-    }
+    public static int markCount() { return MARKS.size(); }
+
 }
