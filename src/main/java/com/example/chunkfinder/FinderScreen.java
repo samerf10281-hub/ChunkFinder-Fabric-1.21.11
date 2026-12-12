@@ -2,6 +2,7 @@ package com.example.chunkfinder;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 public final class FinderScreen extends Screen {
@@ -59,7 +60,7 @@ public final class FinderScreen extends Screen {
         drawStepper(g, cx + colW + gap, settingsY + 17, colW, "Sensitivity", ChunkFinderClient.sensitivity + "%");
 
         g.drawString(font, "Right Shift: open / close", left + 18, top + panelHeight - 20, MUTED, false);
-        g.drawString(font, "Loaded chunks only • indicators are estimates", cx, top + panelHeight - 20, MUTED, false);
+        g.drawString(font, "Loaded chunks only • " + ChunkFinderClient.markCount() + " matches", cx, top + panelHeight - 20, MUTED, false);
         super.render(g, mouseX, mouseY, partialTick);
     }
 
@@ -83,8 +84,10 @@ public final class FinderScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
+        if (event.button() != 0) return super.mouseClicked(event, doubled);
+        double mouseX = event.x();
+        double mouseY = event.y();
         int cx = left + 136;
         int colW = (panelWidth - 166) / 2;
         int gap = 12;
